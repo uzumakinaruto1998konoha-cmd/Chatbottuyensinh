@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ Tuyển sinh CAND 2026 - CAX Đức Hợp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --police-green: #2c5e2e;
+            --police-red: #da251d;
+        }
+        body { background-color: #e5e7eb; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .chat-container { height: calc(100vh - 120px); }
+        .bg-police { background-color: var(--police-green); }
+        .text-police { color: var(--police-green); }
+        
+        /* Hiệu ứng tin nhắn */
+        .msg-bot { border-radius: 18px 18px 18px 2px; }
+        .msg-user { border-radius: 18px 18px 2px 18px; background-color: var(--police-green); color: white; }
+        
+        /* Scrollbar tùy chỉnh */
+        #chat-box::-webkit-scrollbar { width: 5px; }
+        #chat-box::-webkit-scrollbar-track { background: #f1f1f1; }
+        #chat-box::-webkit-scrollbar-thumb { background: #2c5e2e; border-radius: 10px; }
+
+        .typing-indicator span {
+            height: 8px; width: 8px; background: #a0a0a0; display: inline-block; border-radius: 50%;
+            animation: bounce 1.3s infinite ease-in-out;
+        }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+    </style>
+</head>
+<body class="flex flex-col items-center">
+
+    <div class="w-full max-w-2xl bg-police text-white p-4 shadow-lg flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="bg-white p-1 rounded-full w-10 h-10 flex items-center justify-center">
+                <i class="fas fa-shield-halved text-police text-xl"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-sm uppercase">Trợ lý Tuyển sinh ảo</h1>
+                <p class="text-[10px] text-yellow-300"><i class="fas fa-circle text-[8px] animate-pulse mr-1"></i> Đang trực tuyến (CAX Đức Hợp)</p>
+            </div>
+        </div>
+        <button onclick="location.reload()" class="text-white opacity-80 hover:opacity-100"><i class="fas fa-rotate"></i></button>
+    </div>
+
+    <div id="chat-box" class="w-full max-w-2xl chat-container overflow-y-auto p-4 space-y-4">
+        <div class="flex items-start animate__animated animate__fadeIn">
+            <div class="w-8 h-8 rounded-full bg-police flex items-center justify-center text-white text-xs mr-2">CA</div>
+            <div class="msg-bot bg-white shadow-sm p-3 max-w-[85%] text-sm">
+                Chào bạn! Tôi là trợ lý ảo của <b>Công an xã Đức Hợp</b>. <br><br>
+                Bạn đang quan tâm đến thông tin <b>Tuyển sinh Văn bằng 2 CAND năm 2026</b> đúng không? Hãy chọn nội dung bạn muốn tìm hiểu bên dưới nhé:
+            </div>
+        </div>
+        
+        <div id="initial-options" class="flex flex-wrap gap-2 ml-10 animate__animated animate__fadeInUp">
+            <button onclick="handleSelect('condition')" class="bg-white border border-police text-police px-4 py-2 rounded-full text-xs font-bold hover:bg-police hover:text-white transition">1. Đối tượng & Điều kiện</button>
+            <button onclick="handleSelect('method')" class="bg-white border border-police text-police px-4 py-2 rounded-full text-xs font-bold hover:bg-police hover:text-white transition">2. Phương thức tuyển sinh</button>
+            <button onclick="handleSelect('document')" class="bg-white border border-police text-police px-4 py-2 rounded-full text-xs font-bold hover:bg-police hover:text-white transition">3. Hồ sơ & Thời hạn</button>
+            <button onclick="handleSelect('contact')" class="bg-white border border-police text-police px-4 py-2 rounded-full text-xs font-bold hover:bg-police hover:text-white transition">4. Liên hệ Công an xã</button>
+        </div>
+    </div>
+
+    <div class="w-full max-w-2xl bg-white p-3 border-t flex items-center space-x-2 fixed bottom-0">
+        <input type="text" id="user-input" disabled placeholder="Vui lòng chọn các mục hỗ trợ bên trên..." class="flex-1 bg-gray-100 border-none rounded-full px-4 py-2 text-sm focus:outline-none">
+        <button class="bg-gray-300 text-white w-10 h-10 rounded-full flex items-center justify-center cursor-not-allowed">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+
+        const responses = {
+            condition: `<b>ĐIỀU KIỆN DỰ TUYỂN:</b><br><br>
+                        🔹 <b>Trình độ:</b> Tốt nghiệp ĐH Chính quy loại Khá trở lên.<br>
+                        🔹 <b>Đặc biệt:</b> Loại Trung bình trở lên đối với ngành Kỹ thuật, CNTT, AI (nếu điểm chuyên môn đạt Khá).<br>
+                        🔹 <b>Độ tuổi:</b> Không quá 30 tuổi.<br>
+                        🔹 <b>Sức khỏe:</b> Đạt tiêu chuẩn Bộ Công an.`,
+            method: `<b>PHƯƠNG THỨC TUYỂN SINH:</b><br><br>
+                     1️⃣ <b>Xét tuyển thẳng:</b> Giải thưởng quốc tế, IELTS từ 6.5+, hoặc bằng Xuất sắc các ngành công nghệ.<br>
+                     2️⃣ <b>Thi tuyển:</b> Tham gia bài thi đánh giá năng lực của Bộ Công an vào tháng 09/2026.`,
+            document: `<b>HỒ SƠ & THỜI HẠN:</b><br><br>
+                       📍 <b>Hồ sơ:</b> Bằng tốt nghiệp THPT, Bằng & Bảng điểm ĐH, CCCD, Quyết định xuất ngũ (nếu có). Tất cả công chứng.<br>
+                       📅 <b>Hạn chót:</b> Trước ngày <b>15/04/2026</b>.<br>
+                       🏠 <b>Địa điểm:</b> Công an xã nơi thường trú.`,
+            contact: `<b>THÔNG TIN LIÊN HỆ (Xã Đức Hợp):</b><br><br>
+                      🏢 <b>Địa chỉ:</b> Thôn Nho Lâm, xã Đức Hợp.<br>
+                      👤 <b>Cán bộ phụ trách:</b> Đ/c Vũ Quang Minh (Tổ Tổng hợp).<br>
+                      📞 <b>SĐT:</b> <a href="tel:0967803823" class="text-blue-600 underline">0967.803.823</a>`
+        };
+
+        function addMessage(text, type = 'bot') {
+            const div = document.createElement('div');
+            div.className = `flex ${type === 'user' ? 'justify-end' : 'items-start'} animate__animated animate__fadeInUp`;
+            
+            const html = type === 'bot' 
+                ? `<div class="w-8 h-8 rounded-full bg-police flex items-center justify-center text-white text-xs mr-2 shrink-0">CA</div>
+                   <div class="msg-bot bg-white shadow-sm p-3 max-w-[85%] text-sm">${text}</div>`
+                : `<div class="msg-user p-3 max-w-[85%] text-sm">${text}</div>`;
+            
+            div.innerHTML = html;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTyping(callback) {
+            const div = document.createElement('div');
+            div.id = 'typing';
+            div.className = 'flex items-start animate__animated animate__fadeIn';
+            div.innerHTML = `<div class="w-8 h-8 rounded-full bg-police flex items-center justify-center text-white text-xs mr-2">CA</div>
+                             <div class="msg-bot bg-white shadow-sm p-3 text-sm typing-indicator"><span></span> <span style="animation-delay: 0.2s"></span> <span style="animation-delay: 0.4s"></span></div>`;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            setTimeout(() => {
+                document.getElementById('typing').remove();
+                callback();
+            }, 1000);
+        }
+
+        function handleSelect(key) {
+            // Hiển thị lựa chọn của người dùng
+            const btnText = event.target.innerText;
+            addMessage(btnText, 'user');
+            
+            // Bot trả lời
+            showTyping(() => {
+                addMessage(responses[key], 'bot');
+                // Hiện lại menu sau mỗi lần trả lời để user chọn tiếp
+                const menuClone = document.getElementById('initial-options').cloneNode(true);
+                chatBox.appendChild(menuClone);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            });
+        }
+    </script>
+</body>
+</html>
